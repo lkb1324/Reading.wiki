@@ -7,3 +7,8 @@
 
 ### 3.[《区域性别文化影响视角下的性别收入不平等研究》](https://kns.cnki.net/kcms/detail/detail.aspx?FileName=XBRK202301002&DbName=CJFQTEMP)
 做出三个假设，分别研究性别对个体收入、受教育程度、参加劳动程度的影响，最终得出相关结论：在性别文化影响视角下，地区性别文化会直接影响个体的性别间收入差异，或通过影响个人受教育程度、参与劳动程度等间接导致个体的性别间收入差异，进一步影响消费水平；
+
+### 4.[Purchase Intentions on Social Media as Predictors of Consumer Spending](https://ojs.aaai.org/index.php/ICWSM/article/view/7322)
+
+
+### 5.[Unsupervised User Stance Detection on Twitter](https://ojs.aaai.org/index.php/ICWSM/article/view/7286)
