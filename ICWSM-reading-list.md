@@ -12,3 +12,7 @@
 
 
 ### 5.[Unsupervised User Stance Detection on Twitter](https://ojs.aaai.org/index.php/ICWSM/article/view/7286)
+
+
+### 6.[Twitter User Representation Using Weakly Supervised Graph Embedding](https://doi.org/10.1609/icwsm.v16i1.19298)
+本文提出了一个基于弱监督图嵌入的框架来理解用户类型，使用对Twitter上与健康相关的推文的弱监督来评估用户嵌入学习，重点关注“瑜伽”、“酮饮食”，在真实数据集上的实验表明所提出的框架在检测用户类型方面优于基线
