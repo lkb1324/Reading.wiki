@@ -1,5 +1,5 @@
 ## proceedings of the 16th ICWSM
-### 1.[To recommend or not? A model-based comparison of item-matching process](https://ojs.aaai.org/index.php/ICWSM/article/view/19272)
+### 1.[Chang, S., & Ugander, J. (2022). To Recommend or Not? A Model-Based Comparison of Item-Matching Processes. Proceedings of the International AAAI Conference on Web and Social Media, 16(1), 55-66. https://doi.org/10.1609/icwsm.v16i1.19272](https://ojs.aaai.org/index.php/ICWSM/article/view/19272)
 基于用户及其社交媒体好友的兴趣点和评论内容的interest prediction task
 
 ### 2.[《基于年龄结构的我国居民消费研究》](https://kns.cnki.net/kcms/detail/detail.aspx?FileName=1016775235.nh&DbName=CDFD2016)
