@@ -1,9 +1,17 @@
-## 2023/9/6   Gruhl D, Guha R, Kumar R, et al. **The predictive power of online chatter**[C]//Proceedings of the eleventh ACM SIGKDD international conference on Knowledge discovery in data mining. 2005: 78-87. 
+## 2023/9/6   
+
+### Gruhl D, Guha R, Kumar R, et al. **The predictive power of online chatter**[C]//Proceedings of the eleventh ACM SIGKDD international conference on Knowledge discovery in data mining. 2005: 78-87. 
 
 (chatter：discussion around topics or items)
 利用博客中对图书的讨论时间序列预测图书销量的峰值变化。
 
-文章分为三部分：* 首先，采用手动确定的提取方式，提取出与某本图书相关的博客讨论情况。作者在这部分采用两个变量（讨论度时间序列和图书销量时间序列）的cross-covariance计算得到它们的互相关函数（cross-correlation function），来证明二者确实具有相关性，而且是时间上领先或滞后的相关，并衡量时间差的好坏（大小）；* 接着采用作者姓名查询的算法，将手动提取博客讨论改为自动提取讨论情况，并证明了该自动提取方法在寻找讨论度时间序列问题上的可行性；* 第三部分根据历史销售数据，采用移动平均和最小二乘预测、马尔可夫预测未来的销量峰值和销量波动情况，接着排除了历史销售数据，只根据时刻t之前的博客提及次数序列，预测时刻t的图书销量峰值情况，结果包括峰值提前、滞后、正在发生和没有峰值四种结果。
+文章分为三部分：
+
+* 首先，采用手动确定的提取方式，提取出与某本图书相关的博客讨论情况。作者在这部分采用两个变量（讨论度时间序列和图书销量时间序列）的cross-covariance计算得到它们的互相关函数（cross-correlation function），来证明二者确实具有相关性，而且是时间上领先或滞后的相关，并衡量时间差的好坏（大小）；
+
+* 接着采用作者姓名查询的算法，将手动提取博客讨论改为自动提取讨论情况，并证明了该自动提取方法在寻找讨论度时间序列问题上的可行性；
+
+* 第三部分根据历史销售数据，采用移动平均和最小二乘预测、马尔可夫预测未来的销量峰值和销量波动情况，接着排除了历史销售数据，只根据时刻t之前的博客提及次数序列，预测时刻t的图书销量峰值情况，结果包括峰值提前、滞后、正在发生和没有峰值四种结果。
 
 采用历史数据预测的模型准确度在60%-70%，完全基于博客数据的预测模型也取得较好的结果。
 
