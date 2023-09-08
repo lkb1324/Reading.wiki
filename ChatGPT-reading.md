@@ -18,45 +18,28 @@
 本文的工作可以简要概括为预测“在博客中频繁讨论某商品”的高意图行为向“购买该图书”的实际购买行为的转化。未来工作可以向：改进提及博客的自动检索算法如提高精度、扩大搜索范围等，进一步证明用chatter数据预测销量的可靠性，将本文思路拓展到其它领域的事件预测。
 
 
+## 2023/9/7
 
-## 1. Lund, Brady D., and Ting Wang. "Chatting about ChatGPT: how may AI and GPT impact academia and libraries?." Library Hi Tech News 40.3 (2023): 26-29.
-[https://www.emerald.com/insight/content/doi/10.1108/LHTN-01-2023-0009/full/html](https://www.emerald.com/insight/content/doi/10.1108/LHTN-01-2023-0009/full/html)
+### Ma Z, Sun A, Yuan Q, et al. Topic-driven reader comments summarization[C]//Proceedings of the 21st ACM international conference on Information and knowledge management. 2012: 265-274.
 
-ChatGPT详细介绍：一、ChatGPT相关术语的定义、ChatGPT的介绍包括历史、技术和功能；二、提供了一个ChatGPT关于人工智能如何影响学术界的采访的输出的例子，说明ChatGPT的能力；三、提出ChatGPT由于大量训练数据可能存在偏见和隐私问题，应该谨防滥用。
+基于主题提取的用户评论总结。
+#### 方法设计：
+本文首先定义了一种总结用户评论的方法：不同于基于点赞数或者用户本身的权重，对一篇博客或文章下的评论进行排序和展示，本文提出对一篇文章的所有评论，提取出潜在的主题，再根据主题对评论进行聚类，在聚类中选择出最具有代表性的评论进行展示，使得用户可以在浏览文章或博客时，从评论中获得更多有用或扩展的信息。
 
-## 2. Hassani, Hossein, and Emmanuel Sirmal Silva. "The role of ChatGPT in data science: how ai-assisted conversational interfaces are revolutionizing the field." Big data and cognitive computing 7.2 (2023): 62.
-[https://doi.org/10.3390/bdcc7020062](https://doi.org/10.3390/bdcc7020062)
+潜在主题提取采用了基于LDA（latent Dirichlet Allocation）方法的两种主题提取方法：MSTM和EXTM，两者的共同点是将文章看作主文档，将评论看作从文档，利用LDA模型从主题分布和对应的词袋中生成主文档和从文档。而二者的区别，也是本文的创新点之一，在于EXTM是MSTM的延申。在每个评论只有一个主题的假设前提下，MSTM认为从文档（即评论）的主题一定与主文档（新闻）相同，而EXTM认为评论的主题可以来自一部分与新闻弱相关或无关的扩展主题。
 
-一篇关于ChatGPT之于数据科学领域的综述。首先介绍了ChatGPT是基于transformers的预训练模型，在自然语言处理上具有强大的优势；接着列举出ChatGPT在数据科学领域的应用：生成合成数据、文本挖掘、自然语言处理如：情感分析、实体识别等；以及ChatGPT辅助编程的例子；最后提出ChatGPT作为自然语言处理模型的不足之处，如：在数学问题上会出现原则性错误。文章接着讨论了ChatGPT在数据科学领域的未来发展，认为道德和诚信的伦理问题应该被重视。
+基于这一点，二者在算法的设计上存在细微差别：EXTM在MSTM的基础上，在根据新闻-评论关系选择从文档的主题分布时，利用一个符合二项分布的门，控制该主题是来自主文档的分布，或拓展主题的分布。
 
-## 3. Van Dis, Eva AM, et al. "ChatGPT: five priorities for research." Nature 614.7947 (2023): 224-226.
-[https://doi.org/10.1038/d41586-023-00288-7](https://doi.org/10.1038/d41586-023-00288-7)
+根据文档生成模型逆向推测主题的分布的方法与LDA相同，在本文中选择了吉布斯采样来获得潜在主题的可能分布。
 
-一篇关于ChatGPT的议论报道，站在迎接不可避免的趋势的角度辩证讨论ChatGPT的颠覆性技术：1、坚持人类对科学实践的责任。通过两个精神疾病预后相关知识的问题，举例说明ChatGPT给出的回答可能由于数据缺失或谬误而产生偏差；使用ChatGPT得到的学术结论存在抄袭于侵权问题；2、在此基础上提出了应尽快确立关于ChatGPT的使用的规定，确保研究的透明性。最后文章提出问题：ChatGPT作为最先进的自然语言处理模型，发展前景会是如何？哪些相关技术和伦理问题更值得关注？
+在完成主题提取后，本文根据主题对评论进行聚类，并选择MMR(maximal marginal relevance)和R&L(rating and length)两种方法选择每个聚类中的代表评论。
 
-## 4. Lo, Chung Kwan. "What is the impact of ChatGPT on education? A rapid review of the literature." Education Sciences 13.4 (2023): 410.
-[https://doi.org/10.3390/educsci13040410](https://doi.org/10.3390/educsci13040410)
+MMR的思想是计算每条评论与中心点的相关性（cosine）；RL加权计算了每条评论的点赞情况和评论长度，作为排名依据。
+#### 数据集：
+数据集是1005条雅虎新闻文章及其评论，用困惑度作为主题提取的评估标准。困惑度随主题数量设置的增大而减小；当主题数量相同时，EXTM的困惑度远低于MSTM；对EXTM，困惑度随拓展主题/主文档主题比值的增大而减小。
 
-关于ChatGPT对教育行业的影响的文献综述。文章提出了三个问题：1、ChatGPT在不同领域表现如何？2、如何使得ChatGPT在教学领域发挥长处？3、ChatGPT的潜在问题？
-1、ChatGPT在经济领域的表现优于高等教育学生水平，而在物理、医学教育和数学领域较差；2、在教育领域ChatGPT可以作为教学助手，其功能主要在教学准备和学习质量评估两部分；3、ChatGPT在教育领域存在的问题分为两方面：准确性和可靠性：在心理学、数学等众多领域出现写得好但是虚假错误的问题，ChatGPT生成的内容可以绕过抄袭。针对问题提出的策略有：更新学习任务设计方式、针对AI生成内容进行检查、指定政策等，旨在从形式、内容和政策上适应和利用ChatGPT对教育领域带来的影响。
+以上结果说明EXTM的主题提取方法更加自然准确，且提取效果随主题拓展程度增大而提高。
+#### 模型评估：
+在50篇文章上选择3个最主要主题，对每个主题选择5条代表评论，对主题提取和评论选择方法进行人工打分，从评论的主题内相关性、主题多样性和主题相关性（评论主题与新闻内容相关性）三个角度打分。
 
-## 5. Sallam, Malik. "ChatGPT utility in healthcare education, research, and practice: systematic review on the promising perspectives and valid concerns." Healthcare. Vol. 11. No. 6. MDPI, 2023.
-[https://doi.org/10.3390/healthcare11060887](https://doi.org/10.3390/healthcare11060887)
-
-一篇关于ChatGPT在医疗教育、研究与保健领域的文献综述。类似地列出了应用和局限性，并提出应对措施。应用：改善写作；数据分析、辅助编程、文献综述，以此节约时间用于医学研究；简化工作流程；改进个性化学习。局限性：道德、版权、透明度和法律问题、偏见问题、不正确引用与传播、网络安全和信息传播风险等。迫切需要一项涉及卫生保健的倡议，促进指定道德准则，约束在医疗保健和学术界使用ChatGPT的规范。
-
-## 6. Zhao, J., Wu, W., Zhang, X. et al. A short-term trend prediction model of topic over Sina Weibo dataset. J Comb Optim 28, 613–625 (2014). 
-[https://doi.org/10.1007/s10878-013-9674-0](https://doi.org/10.1007/s10878-013-9674-0) 
-
-新浪微博话题的短期趋势预测。本文强调了话题趋势预测对舆情监督和引导、维持网络秩序、应对突发事件的重要性（意义），分析对微博话题传播热度具有影响力的数据属性，建立话题传播模型。提出现有的研究存在数据集规模和噪声影响、话题预测准确度的问题。本文利用主成分分析法对微博数据属性和用户属性进行量化，研究其对话题传播的影响；建立以用户为节点的社交网络，分析话题沿用户关系的传播。最后建立短期趋势预测模型，包括话题发展加速度和发展最大速度，预测话题在时间节奏上的传播速度。
-最终在具体的新浪微博数据集上进行验证，得到对话题传播趋势具有显著影响的数据属性；将预测得到的趋势与话题实际趋势对比，验证模型的有效性。
-
-## 7. Fu, Lifang, and Feifei Zhao. "Prediction of Hot Topics of Agricultural Public Opinion Based on Attention Mechanism LSTM Model." IJAEIS vol.12, no.4 2021: pp.1-16.
-[ http://doi.org/10.4018/IJAEIS.289429]( http://doi.org/10.4018/IJAEIS.289429)
-
-基于微博和新闻评论数据集的事件话题热度预测：针对农业话题的数据集，采用jieba分词后，使用LDA模型提取事件的热点关键词并进行分类，每个分类对应一种话题，话题的热度用包含了该分类下的关键词的文本数量计算；采用lstm网络，以天为单位输入时间序列数据，预测每个话题在未来的热度变化趋势
-
-## 8. （话题提取）王林,许郡蒙.分布式K-means聚类在微博热点主题发现的应用[J].计算机仿真,2020,37(08):121-125.
-
-本文介绍了一种基于微博文本的话题提取方法。对k-means算法进行改进并采用分布式方法进行计算。对k-means算法的改进体现在：针对k-means中心难以选取的问题，将isodata（迭代自组织分析算法）得到的k值作为k-means算法的初始聚类中心，以此提高聚类的精度。
-
+主题提取方法包括MSTM EXTM和基于聚类的方法的CLUTO，评论选择方法包括MMR和R&L，最终EXTM-MMR是最优的潜在主题提取和评论选择组合，提供了基于主题的文章评论总结的方法流。
