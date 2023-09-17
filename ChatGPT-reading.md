@@ -71,3 +71,31 @@ MMR的思想是计算每条评论与中心点的相关性（cosine）；RL加权
 #### 启发
 1、	文章对LDA提出扩展，建模和采样存在一定的技术难度；
 2、	文章创新点找的很好，而且很好地与方法结合起来
+
+## 2023/9/15
+
+### Erdal Kuzey, Jilles Vreeken, and Gerhard Weikum. 2014. A Fresh Look on Knowledge Bases: Distilling Named Events from News. In Proceedings of the 23rd ACM International Conference on Conference on Information and Knowledge Management (CIKM '14). Association for Computing Machinery, New York, NY, USA, 1689–1698. https://doi.org/10.1145/2661829.2661984
+
+Present a novel graph coarsening algorithm based on the information theoretic principle of minimum description length.
+提出了一种基于最小描述长度的信息论原理的图粗化算法
+Named events: individual entities in knowledge bases（知识库中的词条，如创建一条百度词条，为某个政治事件、人物、灾害、新兴技术）
+
+#### 方法设计
+文章工作用参与实体、时间顺序以及事件之间的层次结构等细粒度语义来从新闻文章数据库中提取事件并将每一个新闻事件形成等价类，用以填充知识库中的知识图谱。
+文章工作分为三步：首先用语义类型（semantic types，即可以描述一个新闻事件的大类）标记新闻，将新闻文章映射到事件类当中；第二，将新闻按照层次结构分类，每个类别是一个事件；第三，将相关事件按照时间顺序进行组织，并附带其相关的语义注释，如涉及到的人、地点、组织，然后填入知识库。
+
+首先，利用LM‘s 将文章映射到Wikipedia的32000个categories上，然后用自然语言处理模型，得到Wikipedia每个类的head word，根据head word匹配Wordnet事件类，只有6800个类别，含5-6层子类别，完成新闻到事件类的映射；
+
+接着为了提取规范化的命名事件，并按时间顺序进行连接，文章提出了集成聚类和排序任务的多视图属性图的粗化方法，首先建立包含每个新闻文章的MVAG，包括文章节点、实体、种类和边集。
+
+然后提出基于信息论的最小描述长度，对MVAG进行粗化，分别利用贪心和随机算法，集成事件提取和链接的过程
+
+#### 数据集
+在i) Wikinews的新闻文章和ii)维基百科文章中引用的新闻来源上验证模型的效果
+
+#### 实验验证
+1、	逐层映射的新闻归类和语义标记方法，从新闻中提取出事件的top5关键词与真实值的余弦距离由于利用tf-idf的基线方法
+2、	利用基于信息论的最小描述长度的多视角属性图粗化算法，对事件的分类和按序链接效果均优于kmeans、multi-level clustering等基线方法
+
+#### 启发
+本文除了对新闻文章进行时间分类和链接外，还关注了文章中出现的实体，用以填充语义库，在工业领域有较高的实用价值
