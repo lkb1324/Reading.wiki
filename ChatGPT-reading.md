@@ -1,3 +1,53 @@
+## 2023/9/25
+
+### Yohan Jo and Alice H. Oh. 2011. Aspect and sentiment unification model for online review analysis. In Proceedings of the fourth ACM international conference on Web search and data mining (WSDM '11). Association for Computing Machinery, New York, NY, USA, 815–824. https://doi.org/10.1145/1935826.1935932
+
+#### 问题提出 
+
+本文关注用户发表评论的情感，用LDA模型与用户情感分析相结合，在分析用户观点的基础上， 量化不同观点下用户情绪的表达
+
+#### 方法设计
+
+本文提出用户评论文本分析的两个重要方面，它们存在逻辑关系：1、提取出用户对某个产品或服务的评价的具体方面，如相机的镜头质量；2、提取出用户在某个具体评价方面上的情感评价，如餐厅评价中，用户对服务质量评价的情绪：服务员热情，顾客满意度高。
+
+本文的主要贡献是改进LDA模型：
+1、先提出一个句子级的LDA模型，本质上是调整概率主题模型中的主题分布粒度，使得从评论句子上得到的统计结果符合对评论具体细节统计的需要
+2、在SLDA基础上提出ASUM模型，认为感情也能够影响文档生成，该模型以（评论方面-情感）对作为变量
+
+SLDA：限制评论中的每句话只围绕一个主题进行讨论，在用Dirichlet分布给出aspects分布的先验后，对评论中的每句话，从多项分布中选择一个aspects，认为该句话中的所有词都围绕这个aspects生成。后验采用Gibbs sampling。
+
+ASUM认为在每句话中，情感的分布和对每个情感下的评论具体方面分布共同决定了词语的分布，最终生成词句。
+
+ASUM生成模型，对每个方面-情感对，用Dirichlet分布确定词分布的先验。对每个评论文档：
+
+1）先确定情感的多项分布先验
+
+2）对每个情感，确定具体评论方面的多项分布先验
+
+3）对评论中的每句话，先从情感多项分布中选一个情感，然后选一个方面，然后选一个词，生成句子。
+
+#### 数据集
+
+1、来自亚马逊的22000条关于7类电子产品的评论
+2、来自Yelp的来自4个城市320家餐厅的共3万条评论
+3、使用了PARADIGM和PARADIGM+情感种子集
+
+#### 实验设计
+
+1、用SLDA和LDA的比较说明SLDA由于将主题限制在一句话中，可以得到更加具体的aspects发现结果
+
+2、分析ASUM的结果，说明基于senti-aspects对的topic发现更加详细
+
+3、验证了ASUM与基线模型相比，发现不同aspects的特定情感词的功能
+
+4、用ASUM对评论打分进行预测，代表ASUM对情感分类的效果，ASUM在两个数据集上的准确率均高于基线模型
+
+#### 启发
+
+面对评论情感问题，基于senti-aspects改进LDA模型，是一个面向问题的算法创新类型文章，并且在合适的数据集上回答了模型要解决的问题
+
+
+
 ## 2023/9/23
 
 ### Mazarura J, De Waal A, de Villiers P. A gamma-poisson mixture topic model for short text[J]. Mathematical Problems in Engineering, 2020, 2020: 1-17.
