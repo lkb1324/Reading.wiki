@@ -1,7 +1,6 @@
 ## 2023/9/25
 
-### Yohan Jo and Alice H. Oh. 2011. Aspect and sentiment unification model for online review analysis. In Proceedings of the fourth ACM international conference on Web search and data mining (WSDM '11). Association for Computing Machinery, New York, NY, USA, 815–824. https://doi.org/10.1145/1935826.1935932
-
+### Yohan Jo and Alice H. Oh. 2011. Aspect and sentiment unification model for online review analysis. In Proceedings of the fourth ACM international conference on Web search and data mining (WSDM '11).
 #### 问题提出 
 
 本文关注用户发表评论的情感，用LDA模型与用户情感分析相结合，在分析用户观点的基础上， 量化不同观点下用户情绪的表达
