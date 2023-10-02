@@ -1,3 +1,29 @@
+## 2023/9/27
+
+### Sawa Kourogi, Hiroyuki Fujishiro, Akisato Kimura, and Hitoshi Nishikawa. 2015. Identifying Attractive News Headlines for Social Media. In Proceedings of the 24th ACM International on Conference on Information and Knowledge Management (CIKM '15). Association for Computing Machinery, New York, NY, USA, 1859–1862. https://doi.org/10.1145/2806416.2806631
+
+#### 问题提出
+
+首先提出流媒体和电子媒介上信息爆炸的现状导致有吸引力的标题很重要，接着说明目前对于新闻标题是否有吸引力，主要依靠专业人士的经验判断。本文希望提出：对一组手工给出的新闻标题，在其中建议一个有希望成为热门标题的选项。
+
+#### 方法设计
+
+希望从新闻标题与新闻文章的关系研究与利用能够使文章病毒性传播的来源
+
+对赫芬顿邮报发布的推文和推文中链接到的新闻文章数据集进行人工调查，结论为，与文章病毒式传播相关的因素包括：共享图片、文章标题与推文第一段的词语使用重叠关系、标题的好奇心缺口设置
+
+在人工分析的基础上，希望提出一种能够识别吸引力标题的方法：
+
+1、对文章标题是否包含图片、发布时间、使用的关键词、标题结构、发布者profile、文章标题与正文第一段的相似度、好奇心指数（是否使用吸引人眼球的关键词）等方面进行特征提取
+
+2、用转发和点赞总数作为衡量标题使得文章可以病毒性传播的依据
+
+#### 启发
+
+可以作为 用与热门话题的相似度预测新话题热度 这部分工作的参考
+
+
+
 ## 2023/9/25
 
 ### Yohan Jo and Alice H. Oh. 2011. Aspect and sentiment unification model for online review analysis. In Proceedings of the fourth ACM international conference on Web search and data mining (WSDM '11).
