@@ -1,3 +1,36 @@
+## 2023/9/29
+
+### Renfeng Ma, Xiangkun Hu, Qi Zhang, Xuanjing Huang, and Yu-Gang Jiang. 2019. Hot Topic-Aware Retweet Prediction with Masked Self-attentive Model. In Proceedings of the 42nd International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR'19). Association for Computing Machinery, New York, NY, USA, 525–534. https://doi.org/10.1145/3331184.3331236
+
+#### 问题提出
+
+传统的转发预测任务往往关注用户的历史行为和个人兴趣，利用特征工程或深度神经网络对候选用户对特定帖子的转发行为做出预测。本文提出用户暴露在社交环境中，其关注的社交用户发布的热点话题也会影响用户的转发行为。因此提出一个综合框架，既考虑用户兴趣和历史行为，又考虑用户社交曝光中讨论的热点话题。
+
+
+#### 方法设计
+
+1、数据收集。爬取了推特上具有关注与被关注关系的用户和一段时间内他们的发布与转发。用一段时间内用户i的关注者发布的推文，用户i是否转发作为他的negative和positive数据
+
+2、假设用户转发会受到其关注的人的发布内容影响，利用LDA模型分析用户发布历史，用户转发历史和用户曝光的社交媒体的历史的主题关系。
+
+3、首先对查询推文进行编码，利用lstm对上下文信息进行编码。用分层注意记忆网络对推文作者的兴趣历史和候选转发人的兴趣历史相似度进行编码；用掩蔽的自注意机制对候选人社会暴露，即其关注的人发布的热点话题进行编码，选择最大长度为1的自关注机制。最后用softmax层对候选人的转发行为作出预测。
+
+#### 数据集
+
+在问题提出部分构建的推特数据集
+
+#### 实验设计
+1、选取基线模型，利用用户历史行为数据和用户兴趣预测转发行为
+
+2、在分层注意记忆网络中，hop为4时，本文提出的模型表现最佳。在选取不同规模的用户历史数据条件下，本文提出的模型预测f1分数均超过基线模型。
+
+3、消融实验证明了用户兴趣历史、发布者兴趣历史、掩蔽机制和社交媒体暴露各部分的必要性
+
+#### 启发
+提出了综合框架，并且利用数据集上的LDA方法，首先证实本文提出挑战意义，使文章贡献的价值进一步提升。
+
+
+
 ## 2023/9/27
 
 ### Sawa Kourogi, Hiroyuki Fujishiro, Akisato Kimura, and Hitoshi Nishikawa. 2015. Identifying Attractive News Headlines for Social Media. In Proceedings of the 24th ACM International on Conference on Information and Knowledge Management (CIKM '15). Association for Computing Machinery, New York, NY, USA, 1859–1862. https://doi.org/10.1145/2806416.2806631
