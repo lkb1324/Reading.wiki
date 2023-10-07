@@ -1,3 +1,47 @@
+## 2023/10/1（2014 SIGIR）
+
+### Damiano Spina, Julio Gonzalo, and Enrique Amigó. 2014. Learning similarity functions for topic detection in online reputation monitoring. In Proceedings of the 37th international ACM SIGIR conference on Research &amp; development in information retrieval (SIGIR '14). Association for Computing Machinery, New York, NY, USA, 527–536. https://doi.org/10.1145/2600428.2609621
+
+#### 问题提出
+本文围绕的问题是短文本聚类。把问题放在推特上关于实体的舆情监测场景中。提出短文本聚类本身，和在舆情监测场景下要在短时间内对少量文本进行聚类分析的需求，导致的短文本聚类稀疏性和长尾问题。引出本文解决聚类的方法——文本相似度分析（主要工作）
+
+#### 方法设计
+
+1、将舆情监测任务拆解为首先进行文本相似度分析，再根据相似度分类结果利用层次聚类算法识别主题
+
+2、相似度函数：本文将相似度问题建模为二元分类任务：给定两个推文，判断它们是否属于一类。首先计算出与某个实体相关的所有推文两两之间的相似度，得到一个相似度矩阵。接着利用HAC算法，计算出该实体下所有推文的聚类结果。
+
+3、相似度计算。考虑推文四个方面的相似度：
+
+1）共用词相似度。分别利用Jaccard similarity、加权的Jaccard similarity（Lin's similarity)和用ti-idf加权的Lin’s similarity计算两个推文之间词语的相似度。加权之后可以更好地反映与实体相关词的重叠，减少常用词如冠词、数词的影响。
+
+2）语义相似。借助知识库，将推文映射到概念。发现文本重叠度不高但讨论的突出项（事件）相似的文本。用知识库和n-gram模型将推文转化为实体词袋，再用1）中算法计算实体袋上的相似度。
+
+3）社交关系相似。同一作者、提到相同用户、引用相同的url、相同tag
+
+4）时间相似度。认为同一时间发布的推文更有可能在讨论关于实体的同一件事。
+
+#### 数据集
+
+1、验证在聚类过程中嵌入相似度函数来解决主题检测任务的效果。RepLab2013：关于4个大类61个实体在2012年下半年的推文，删去了由于转发造成的高相似度推文，消除其对于相似函数的真正效果的影响。
+
+#### 实验设计
+
+1、首先证明利用accuracy评估模型的合理性，以及在SVM上得到的验证结果可以推广到其他算法。
+
+2、从数据集中1:1抽取正负样本，用SVM进行二分类。分别去掉各个维度的相似度，以及完整特征，与仅仅使用关键词相似度的基线模型进行对比，显然完整特征下模型accuracy最高。
+
+3、用HAC在利用相似性函数得到相似性矩阵的基础上进行聚类，本模型的精确的，reliability和sensitivity均优于RepLab2013（最新的舆情监测系统）
+
+4、将本文方法与RepLab2013的竞品也进行对比，包括同样利用相似性聚类的best replab和基于主题生成模型的temporal twitter lda，证明在state of art的条件下文章提出的模型是最优的。
+
+#### 启发
+
+1、利用具体应用场景提出问题、解释挑战，是一种常见的文章问题提出的方法
+
+2、提出的推文相似性函数有借鉴意义
+
+
 ## 2023/9/29
 
 ### Renfeng Ma, Xiangkun Hu, Qi Zhang, Xuanjing Huang, and Yu-Gang Jiang. 2019. Hot Topic-Aware Retweet Prediction with Masked Self-attentive Model. In Proceedings of the 42nd International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR'19). Association for Computing Machinery, New York, NY, USA, 525–534. https://doi.org/10.1145/3331184.3331236
