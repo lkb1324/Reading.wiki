@@ -1,3 +1,44 @@
+## 2023/10/3 （EMNLP‘09）
+
+### Javier Artiles, Enrique Amigó, and Julio Gonzalo. 2009. The role of named entities in web people search. In Proceedings of the 2009 Conference on Empirical Methods in Natural Language Processing: Volume 2 - Volume 2 (EMNLP '09). Association for Computational Linguistics, USA, 534–542.
+
+#### 问题提出
+
+提出根据人名进行模糊搜索是网络检索中的重要需求。往往大量的用户共享较少的命名，这将导致搜索出的网页文档混乱。解决这一问题的方法之一是将搜索结果按照其指向的不同人进行聚类，WePS的定义应该是：向系统提供所有关于某个名字词条的查询结果，系统能够输出这些结果的聚类，每个聚类中包含且仅包含指向同一个人的所有文档。
+
+本文旨在研究在对用户聚类时各个文档特征，特别是命名实体（named entities）的作用。利用命名实体重叠的方法可靠性有多少、召回率（查全）如何、与其它方式（如ngram）相比的独特性、利用命名实体的算法对于数据特性的敏感度。
+
+为了得出与聚类算法无关的结论，本文工作将问题规定为：1、确定两个页面是否指向同一个人；2、提出一种评估所有算法上限的指数：最大成对精度PWA，用它表示每一个机器学习模型在利用不同信息时所能达到的最好效果。并用决策树证明这种评估指标的预测能力。
+
+#### 方法设计
+
+确定数据集。确定特征：标记特征，n-grams，短语，和命名实体。标记特征包括全文的token，标题，片段和url；使用长度为2和5的n-grams并进行过滤；对标点符号和名词短语进行提取和过滤；命名实体由OAK system（多种功能，也可以完成前三个特征的提取，NE提取可以覆盖细粒度识别，本文选择事件、设施、地点、人物、组织、产品、周期、时间和数字）和Stanford NE Recognition（提取出人物、地点、组织）完成。
+
+将聚类任务转化为两两是否指向同一具体人的分类任务，测试了Dice，cosine和特征集交集三个指标用于计算相似度，利用Dice coefficient可以得到最好的分类效果。
+
+#### 数据集
+
+WePS标准数据集：30个测试用例（搜索名称），每个名称有100个网页，可能指向不同的具体人。要求对每个搜索名称，对其网页按照具体的人进行聚类，如果一个网页可能涉及多个具体人，可以放在多个组内，如果网页不涉及任何具体的人，丢弃。
+
+#### 实验验证
+
+首先对各个feature进行效果验证，给出token、n-grams、和用两种方法得到的NEs分别作为特征进行分类的precision和recall曲线。单个类型特征都不能很好地兼顾precision和recall，文章给出一些具体的参数设置下较好的结果。
+
+验证冗余。检测named entities提供的分类信息是否可以作为其它特征的补充。NEs作为单个特征是冗余信息，但是和其它特征结合可以达到更好的效果。
+
+验证各个特征结合的模型效果。用最大成对精度MPA评估不同的特征组合在任何机器学习算法上能够达到的上届。成对精度：利用某个特征计算出的同一人的网页的相似度大于不同人的网页的相似度的概率。（最后结果是按照相似度从高到低排）；最大成对精度：给定特征集X，模型通过忽略错误信息，使用正确信息能达到的最大成对精度。利用所有特征的模型在决策树上的精度上界和最大成对精度均最高。
+
+最后将分类模型的结果应用于聚类。选取两个模型进行分类，利用HAC算法进行聚类，添加了NEs的模型聚类的recall和precision相比不使用NEs的模型而言提升。
+
+#### 启发
+
+1、本文不是算法创新，而是对已有方法提出思考问题，并设置全面的实验验证和评估指标进行测试与分析，给出客观全面的结论。值得借鉴的是问题提出、指标设置和测试过程设置。
+
+2、推文相似度：token based、n-grams、短语、NEs
+
+
+
+
 ## 2023/10/1（2014 SIGIR）
 
 ### Damiano Spina, Julio Gonzalo, and Enrique Amigó. 2014. Learning similarity functions for topic detection in online reputation monitoring. In Proceedings of the 37th international ACM SIGIR conference on Research &amp; development in information retrieval (SIGIR '14). Association for Computing Machinery, New York, NY, USA, 527–536. https://doi.org/10.1145/2600428.2609621
