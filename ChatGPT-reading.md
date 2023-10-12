@@ -1,4 +1,56 @@
-## 2023/10/3 （EMNLP‘09）
+## 2023/10/9（CIKM '16）
+
+### Ramakrishna B. Bairi, Raghavendra Udupa, and Ganesh Ramakrishnan. 2016. A Framework for Task-specific Short Document Expansion. In Proceedings of the 25th ACM International on Conference on Information and Knowledge Management (CIKM '16). Association for Computing Machinery, New York, NY, USA, 791–800. https://doi.org/10.1145/2983323.2983811
+
+#### 问题提出
+
+基于短文本的任务通常面临文本的稀疏性，长尾问题等挑战。现有的一种解决方法是将短文本扩充为长文本。已有的方法可能基于上下文，现有知识库语料库等进行扩充，无论要解决问题的具体场景，存在长文本不一定最适合当前问题，反而影响模型效果等问题。本文提出一种针对任务的短文本填充方法，用统一的框架针对不同任务，实现不同的短文本扩充，从而在多种场景达到最好的效果。
+
+#### 方法设计
+
+现有一个要在其上开展任务的短文本集，首先选择一个合适的长文本语料库作为扩充短文本的备选库。
+
+任务需要一个可以测量的评估指标，对短文本扩充的要求是，扩充后的文本集上任务的表现要优于原文本集上的表现，如：accuracy提升，error下降。
+
+利用语言建模信息检索的方法，先对每个短文本，选出语料库中匹配度topK的长文本。但本文认为，排名最高的不一定最适合当前任务的文本扩充，因此，需要对topK个candidates进行筛选：
+
+选取许多特征计算短文本和每一个candidate的相似度，计算其加权和，选择使得各个特征值相似度加权和最大的长文本作为扩充结果。
+
+本步骤的task-specific体现在，本文列出了可选特征合集，但根据不同任务，可以选择不同的特征值计算相似度，从而得到最适合任务的长文本。
+
+特征包括：
+
+IR特征，基于语言建模检索模型，常见的如cosine，bigram
+
+topic特征，先用LDA模型对长文本语料库提取，再计算不去除和去除短文本关键词的每个长文本和主题的相似度，，
+
+Embedding特征，基于word2vec的term level和topic相似度
+
+最后设置一个偏置值，决定是否要对短文本扩充（不是所有短文本都适合扩充，以提升模型性能为衡量标准）
+
+计算特征相似度加权和的权重由一个优化问题求解。优化问题求利用扩展后的长文本完成任务的模型的损失函数的最小值。由于针对不同任务，不同模型的损失函数定义不同，本文提出一种无导数优化方法求解该优化BOBYQA，联合利用框架参数和任务参数对损失函数进行优化，最终同时得到最优的任务模型参数和相似度计算的权重。
+
+#### 数据集
+
+1、自带类别的新闻文章，标题为短文本，长文本正文形成对应语料库。数据集可以用于分类任务，同时长文本被用作检测短文本扩充的效果的检测依据
+
+2、剩余四个短文本数据集均来自新闻短文本的标准数据集，按照一定依据具有分类，可以作为短文本分类任务的验证数据集。用维基百科作为语料库。
+
+#### 实验设计
+
+基线：其它对短文本处理的方法（只使用短文本、IR中的短文本扩充、word2vec）；具体任务：选择聚类和分类两个短文本任务进行测试，分别比较每种方法在分类、聚类任务上的accuracy和本文提出方法的鲁棒性：在有噪声和不正确的语料库上对短文本的扩充效果。
+
+在数据集上的结果表明本文提出的方法在错误语料库上会停止扩充行为，并且在分类和聚类任务上具有较好的表现。
+
+#### 启发
+
+1、特征列表的选择和计算
+
+2、本文方法创新是主要贡献
+
+
+
+## 2023/10/7 （EMNLP‘09）
 
 ### Javier Artiles, Enrique Amigó, and Julio Gonzalo. 2009. The role of named entities in web people search. In Proceedings of the 2009 Conference on Empirical Methods in Natural Language Processing: Volume 2 - Volume 2 (EMNLP '09). Association for Computational Linguistics, USA, 534–542.
 
@@ -39,7 +91,7 @@ WePS标准数据集：30个测试用例（搜索名称），每个名称有100�
 
 
 
-## 2023/10/1（2014 SIGIR）
+## 2023/10/4（2014 SIGIR）
 
 ### Damiano Spina, Julio Gonzalo, and Enrique Amigó. 2014. Learning similarity functions for topic detection in online reputation monitoring. In Proceedings of the 37th international ACM SIGIR conference on Research &amp; development in information retrieval (SIGIR '14). Association for Computing Machinery, New York, NY, USA, 527–536. https://doi.org/10.1145/2600428.2609621
 
