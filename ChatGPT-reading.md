@@ -1,3 +1,48 @@
+##  2023/10/11（CIKM '17）
+
+### Jiepu Jiang and James Allan. 2017. Similarity-based Distant Supervision for Definition Retrieval. In Proceedings of the 2017 ACM on Conference on Information and Knowledge Management (CIKM '17). Association for Computing Machinery, New York, NY, USA, 527–536. https://doi.org/10.1145/3132847.3133032
+
+#### 问题提出
+提出一种距离监督的方法，在不使用明确标记的数据情况下，识别语料库中的definition sentences。definition sentences：定义句，解释术语或概念的句子
+现有方法可以利用手工标注的定义句，有监督学习。存在局限有2：手工标注工作量大，学习到的模型仅仅特定于某个语料库，泛化性差。
+
+基于KB（knowledge bases和启发式的远程监督学习）利用与少量人工标注的定义句，在目标语料库上生成大量模拟的定义句，作为定义句寻找模型的训练数据。
+
+对语料库进行检索时，给出一个关键字，应该能够按照“定义质量”即对关键词定义和解释的程度，返回一组定义句，以及他们的排序和得分，因此本文方法要生成的训练数据是<关键词，定义句，得分>。
+
+#### 方法设计：
+
+1、与以往常见的方法，如使用公共词数量、n-grams重叠程度不同，本文提出基于相似度的远程监督（半监督学习）
+
+2、第一步：确定知识库：维基百科；第二步：抽取高质量定义句；第三步：利用基于相似度的远程监督对从目标语料库中抽取出的备选定义句进行标记，生成定义句训练集
+
+3、无监督的相似度计算。包括两个句子词袋的余弦相似、rough方法（语言单元如bigrams，skip grams在定义句和备选句中出现的频率的计算）并做了改进，选择skip grams和unigrams，计算f-score替代recall；词向量的cosine；基于词向量的rough方法，由于使用词嵌入，可以对不同语言单位进行匹配。
+
+4、有监督的相似度计算。选取了包括无监督计算出的相似度的31个特征值，在另选的数据库（外部数据）和本文目标语料库中手工标注的500个句子上（内部数据）分别用线性回归和SVR进行有监督的训练。
+
+#### 数据集
+
+知识库：维基百科中与计算机领域相关的数据，用维基百科与语料库中共同出席的条目的第一句话作为生成训练数据的判断句（即正确的定义句）
+
+语料库：ACM图书馆2015年的277933篇文章全文
+
+#### 实验设计
+
+1、判断自动生成训练数据的准确度accuracy。选择ACM与维基百科中共同出现的25个条目，每个选择20句话，十句是与标准定义句相似度排名前五的话，十句随机选择。人工对这20句话的定义质量打分，计算两种打分的spearman系数，作为模型自动寻找定义句准确度的评估标准。
+
+给出了使用不同的无监督相似度计算方法和有监督相似度模型在不同数据集上训练的模型accuracy（SVR all features）。
+
+2、判断本文提出的定义句检索效率。比较不同方法得到的训练数据对模型的效果影响。
+
+选择两个定义句检索模型应用本文的算法。训练数据获取包括：手动从外部数据集标注、手动从目标数据集标注、启发式（利用维基百科第一句作为训练数据）、本文方法（利用维基百科第一句，基于相似性从ACM语料库中生成训练数据）
+
+结果表明本文方法与人工相比，能更快速生成大量训练数据，与直接使用维基百科第一句作为训练样本相比，更加本地化，提高准确度。
+
+#### 启发
+
+半监督学习+相似性计算，而且提出了有监督和无监督的相似性计算方法
+
+
 ## 2023/10/9（CIKM '16）
 
 ### Ramakrishna B. Bairi, Raghavendra Udupa, and Ganesh Ramakrishnan. 2016. A Framework for Task-specific Short Document Expansion. In Proceedings of the 25th ACM International on Conference on Information and Knowledge Management (CIKM '16). Association for Computing Machinery, New York, NY, USA, 791–800. https://doi.org/10.1145/2983323.2983811
